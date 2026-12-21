@@ -446,29 +446,43 @@ td.num { color: var(--saffron); font-weight: 600; }
 
 /* ---------- quotes ---------- */
 
-.quotes {
+/* Patient lines, kept like the OPD ledger: the treatment in a narrow
+   left column, then the patient's words and their area underneath. */
+.patient-notes { border-top: 1.5px solid var(--forest); }
+
+.pn-row {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-  max-width: 48em;
-  border-top: 1px solid var(--rule);
+  grid-template-columns: 190px 1fr;
+  gap: 0 34px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule-soft);
 }
 
-.quotes blockquote {
+.pn-label {
   margin: 0;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  padding-top: 4px;
+  border-left: 2px solid var(--saffron);
+  padding-left: 12px;
 }
 
-.quotes p {
+.pn-quote {
   font-family: var(--serif);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   line-height: 1.6;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: var(--ink);
+  max-width: 34em;
 }
 
-.quotes footer { font-size: 14px; color: var(--ink-soft); }
+.pn-by {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--saffron);
+  font-variant-numeric: tabular-nums;
+}
 
 /* ---------- visit ---------- */
 
@@ -636,7 +650,9 @@ td.num { color: var(--saffron); font-weight: 600; }
   .dentist-in { grid-template-columns: 1fr; }
   .dentist-photo { max-width: 290px; }
   .cred-list > div { grid-template-columns: 1fr; gap: 2px; }
-  .quotes p { font-size: 1.05rem; }
+  .pn-row { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
+  .pn-label { border-left: 0; border-top: 1px solid var(--rule-soft); padding: 8px 0 0; font-size: 12.5px; }
+  .pn-quote { font-size: 1.02rem; }
   .foot-in { grid-template-columns: 1fr; padding-top: 32px; }
   .foot-base { padding-bottom: 22px; }
 
@@ -737,8 +753,8 @@ html.js .rv.in {
   .service-item { transition: transform .25s ease; }
   .service-item:hover { transform: translate3d(0, -3px, 0); }
   .fact:hover { transform: translate3d(0, -2px, 0); }
-  .quotes blockquote { transition: transform .25s ease; }
-  .quotes blockquote:hover { transform: translate3d(2px, 0, 0); }
+  .pn-row { transition: transform .25s ease; }
+  .pn-row:hover { transform: translate3d(2px, 0, 0); }
 }
 
 /* call bar, phones only */
@@ -786,6 +802,6 @@ html.js .rv.in {
   html.js .rv { opacity: 1; transform: none; transition: none; }
   .tilt { transform: none !important; transition: none; }
   .btn, .btn:hover, .btn:active,
-  .service-item, .fact, .quotes blockquote { transform: none !important; transition: none; }
+  .service-item, .fact, .pn-row { transform: none !important; transition: none; }
   .callbar { transition: none; }
 }

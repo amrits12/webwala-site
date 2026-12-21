@@ -216,6 +216,57 @@ h2 {
 .hands { margin: 24px 0 0; max-width: 420px; }
 .hands img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border: 1px solid var(--rule); }
 
+/* ---------- chits ----------
+   What people write on the slips by the till: a loose stack of paper,
+   each at its own angle, with a strip of tape at the top. */
+
+.chits-sec { padding: 52px 0 60px; border-top: 1px solid var(--rule); }
+
+.chits-head { max-width: 44em; margin-bottom: 8px; }
+.chits-head p { margin: 0; color: var(--walnut-soft); }
+
+.chits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 26px 6px 6px;
+}
+
+.chit {
+  position: relative;
+  background: #f3e4c7;
+  border: 1px solid var(--rule);
+  padding: 20px 20px 16px;
+  box-shadow: 0 6px 14px rgba(51, 36, 27, .1);
+}
+
+.chit::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 22px;
+  width: 48px;
+  height: 15px;
+  background: var(--tape);
+  transform: rotate(-2deg);
+}
+
+.chit:nth-child(1) { --rot: -1.3deg; margin-top: 12px; }
+.chit:nth-child(2) { --rot: 0.8deg; }
+.chit:nth-child(3) { --rot: -0.5deg; margin-top: 22px; }
+
+.chit-line {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.03rem;
+  line-height: 1.6;
+  color: var(--walnut);
+}
+
+.chit-by { margin: 0; font-size: 13.5px; color: var(--terracotta); }
+
 /* ---------- week ---------- */
 
 .week { padding: 58px 0; }
@@ -363,7 +414,7 @@ html.js .rv.in {
   transform: perspective(950px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
 }
 
-.slip.tilt {
+.slip.tilt, .chit.tilt {
   transform: rotate(var(--rot, 0deg)) perspective(950px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
 }
 
@@ -427,6 +478,8 @@ html.js .rv.in {
   .slip-a { grid-column: 1 / -1; }
   .slip-b, .slip-c { margin-top: 0; }
   .menu-grid { gap: 0 34px; }
+  .chits { grid-template-columns: 1fr 1fr; }
+  .chit:nth-child(3) { grid-column: 1 / -1; max-width: 420px; }
   .baker-in { grid-template-columns: 240px 1fr; gap: 30px; }
   .come-in { grid-template-columns: 1fr; gap: 34px; }
   .room { max-width: 420px; }
@@ -448,6 +501,9 @@ html.js .rv.in {
   .slip::before { width: 52px; left: 20px; }
   .menu-sec, .baker, .week, .come { padding: 42px 0; }
   .menu-grid { grid-template-columns: 1fr; }
+  .chits-sec { padding: 38px 0 44px; }
+  .chits { grid-template-columns: 1fr; gap: 18px; padding: 22px 0 0; }
+  .chit, .chit:nth-child(3) { transform: none !important; margin-top: 0; max-width: none; }
   .menu-block { padding: 16px 0 4px; }
   .baker-in { grid-template-columns: 1fr; }
   .baker-photo { max-width: 300px; }
@@ -461,7 +517,7 @@ html.js .rv.in {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   html.js .rv { opacity: 1; transform: none; transition: none; }
-  .tilt, .slip { transform: none !important; transition: none; }
+  .tilt, .slip, .chit { transform: none !important; transition: none; }
   .btn, .btn:hover, .btn:active, .week-row { transform: none !important; transition: none; }
   .callbar { transition: none; }
 }

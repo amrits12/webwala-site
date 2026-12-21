@@ -30,7 +30,7 @@
 
   /* ---------- 3. sections settle in, rows stagger ---------- */
   // Groups whose children arrive one after another.
-  var groups = [".facts-in", ".service-list", ".price-table tbody", ".quotes", ".faq-list", ".cred-list", ".visit-card ul"];
+  var groups = [".facts-in", ".service-list", ".price-table tbody", ".patient-notes", ".faq-list", ".cred-list", ".visit-card ul"];
 
   groups.forEach(function (selector) {
     var group = document.querySelector(selector);

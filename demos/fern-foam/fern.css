@@ -229,20 +229,70 @@ caption {
 .knowledge ul { margin: 0; padding-left: 17px; }
 .knowledge li { font-size: 14.8px; color: var(--soft); margin-bottom: 10px; }
 
-/* ---------- regulars ---------- */
+/* ---------- guest book ----------
+   The regulars' lines live in an open notebook: ruled paper, a rust
+   margin line, entries in italic with a signature at the right. */
 
-.lines { border-top: 1px solid var(--rule); max-width: 48em; }
-
-.lines blockquote { margin: 0; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-
-.lines p {
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  line-height: 1.6;
-  margin: 0 0 9px;
+.guest-in {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 48px;
+  align-items: start;
 }
 
-.lines footer { font-size: 14px; color: var(--soft); }
+.guest-copy h2 { margin-bottom: 10px; }
+.guest-copy .lede { margin-bottom: 14px; }
+
+.guest-note {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--soft);
+  border-left: 2px solid var(--olive);
+  padding-left: 12px;
+}
+
+.guestbook {
+  background: #fbf3e1;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--rust);
+  padding: 26px 28px 18px;
+  box-shadow: 0 8px 20px rgba(42, 26, 17, .08);
+  padding-left: 34px;
+}
+
+.gb-entry {
+  padding: 0 0 18px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed rgba(205, 187, 157, .85);
+}
+
+.gb-entry:last-of-type { margin-bottom: 4px; border-bottom: 0; }
+
+.gb-line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.62;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.gb-sign {
+  margin: 0;
+  text-align: right;
+  font-size: 14px;
+  color: var(--rust);
+}
+
+.gb-sign span { color: var(--soft); font-size: 13px; margin-left: 6px; }
+
+.gb-foot {
+  margin: 0;
+  padding-top: 4px;
+  font-size: 12.8px;
+  color: var(--soft);
+  text-align: right;
+}
 
 /* ---------- find ---------- */
 
@@ -356,8 +406,8 @@ html.js .rv.in {
 
 @media (hover: hover) {
   .knowledge li, .menu-col h3 { transition: transform .25s ease; }
-  .lines blockquote { transition: transform .25s ease; }
-  .lines blockquote:hover { transform: translate3d(2px, 0, 0); }
+  .gb-entry { transition: transform .25s ease; }
+  .gb-entry:hover { transform: translate3d(2px, 0, 0); }
 }
 
 /* call bar, phones only */
@@ -405,6 +455,7 @@ html.js .rv.in {
 
 @media (max-width: 900px) {
   .beans-in { grid-template-columns: 1fr; gap: 30px; }
+  .guest-in { grid-template-columns: 1fr; gap: 24px; }
   .beans-photo img { aspect-ratio: 16 / 10; }
   .hours-in { grid-template-columns: 1fr; gap: 30px; }
   .knowledge { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 22px; }
@@ -428,6 +479,8 @@ html.js .rv.in {
   .menu-card { grid-template-columns: 1fr; gap: 4px; padding: 24px 20px; outline-offset: 4px; }
   .menu-col h3 + .dish { margin-bottom: 22px; }
   .dish li { font-size: 15.5px; }
+  .guestbook { padding: 20px 16px 12px 22px; }
+  .gb-line { font-size: 1.02rem; }
   .btn { flex: 1 1 100%; justify-content: center; padding: 12px 14px; }
 
   /* the hours table can get wider than the phone, so let it wrap */
@@ -443,7 +496,7 @@ html.js .rv.in {
   html { scroll-behavior: auto; }
   html.js .rv { opacity: 1; transform: none; transition: none; }
   .tilt { transform: none !important; transition: none; }
-  .btn, .btn:hover, .btn:active, .lines blockquote { transform: none !important; transition: none; }
+  .btn, .btn:hover, .btn:active, .gb-entry { transform: none !important; transition: none; }
   .callbar { transition: none; }
 }
 

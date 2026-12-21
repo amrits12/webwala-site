@@ -37,6 +37,13 @@
     });
   });
 
+  // groups marked data-stagger arrive one after another
+  Array.prototype.forEach.call(document.querySelectorAll("[data-stagger]"), function (group) {
+    Array.prototype.forEach.call(group.children, function (child, index) {
+      mark(child, index);
+    });
+  });
+
   var revealItems = document.querySelectorAll(".rv");
 
   if (reduceMotion || !canObserve) {
