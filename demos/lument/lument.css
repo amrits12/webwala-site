@@ -682,3 +682,110 @@ td.num { color: var(--saffron); font-weight: 600; }
   .topbar, .head-nav, .hero-actions, .visit-actions { display: none; }
   body { background: #fff; }
 }
+
+/* ---------- gentle motion and depth ----------
+   Small and quiet: a thin reading line, sections that settle in as you
+   scroll, a little pointer tilt on photos, and a call bar on phones.
+   Everything switches off under prefers-reduced-motion. */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--saffron);
+  z-index: 70;
+  pointer-events: none;
+}
+
+html.js .rv { opacity: 0; transform: translate3d(0, 16px, 0); }
+
+html.js .rv.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .25, 1);
+  transition-delay: calc(var(--rv-i, 0) * 55ms);
+}
+
+/* pointer tilt: the element swings a few degrees towards the cursor */
+.tilt {
+  transform: perspective(950px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transition: transform .4s ease;
+}
+
+.tilt.is-live { transition: transform .09s linear; }
+
+/* buttons sit a couple of millimetres above the paper */
+.btn {
+  box-shadow: 0 2px 0 rgba(30, 58, 46, .28);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+}
+
+.btn-line { box-shadow: 0 2px 0 rgba(30, 58, 46, .18); }
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(30, 58, 46, .18), 0 2px 0 rgba(30, 58, 46, .18); }
+.btn:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(30, 58, 46, .3); }
+
+/* rows settle a little on hover, never jump */
+.price-table tbody tr { transition: background-color .2s ease; }
+.price-table tbody tr:hover { background: rgba(168, 83, 26, .05); }
+
+.fact { transition: transform .25s ease; }
+
+@media (hover: hover) {
+  .service-item { transition: transform .25s ease; }
+  .service-item:hover { transform: translate3d(0, -3px, 0); }
+  .fact:hover { transform: translate3d(0, -2px, 0); }
+  .quotes blockquote { transition: transform .25s ease; }
+  .quotes blockquote:hover { transform: translate3d(2px, 0, 0); }
+}
+
+/* call bar, phones only */
+.callbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: none;
+  gap: 8px;
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+  background: var(--forest);
+  border-top: 1px solid #33523f;
+  transform: translateY(110%);
+  transition: transform .3s ease;
+}
+
+.callbar.on { transform: none; }
+
+.callbar a {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 10px;
+  border: 1px solid #4a6656;
+  border-radius: 2px;
+  color: #f3ecdc;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.callbar a:first-child { background: var(--saffron); border-color: var(--saffron); color: #fff; }
+.callbar a:hover { color: #fff; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .callbar { display: flex; }
+  body { padding-bottom: 74px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .rv { opacity: 1; transform: none; transition: none; }
+  .tilt { transform: none !important; transition: none; }
+  .btn, .btn:hover, .btn:active,
+  .service-item, .fact, .quotes blockquote { transform: none !important; transition: none; }
+  .callbar { transition: none; }
+}
