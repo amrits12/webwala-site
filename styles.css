@@ -445,3 +445,12 @@ s{text-decoration-thickness:2px}
 .section,.svc,.cta,.stats{content-visibility:auto;contain-intrinsic-size:auto 620px}
 .marquee{contain:paint}
 .marquee-track{will-change:transform}
+
+/* ---------- work clips ---------- */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.shots{grid-template-columns:1fr}}
+.shot{background:var(--white);border:var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.shot video{width:100%;aspect-ratio:16/9;background:var(--ink);display:block;border-bottom:var(--border);object-fit:cover}
+.shot figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 16px}
+.shot figcaption b{font-family:'Anton',Impact,sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:.5px;line-height:1}
+.shot figcaption span{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;text-align:right}
