@@ -504,3 +504,189 @@ html.js .rv.in {
   .nav, .find-actions, .callbar, .band { display: none; }
   body { background: #fff; }
 }
+
+/* ---------- craft pass: a printed card, not a landing page ----------
+   All-serif setting with a monospace price column, type first and the
+   pour photo second, shop notes as a ruled list. */
+
+:root { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace; }
+
+body { font-family: var(--serif); font-size: 17px; line-height: 1.66; }
+
+.mark { text-decoration: none; color: var(--ink); }
+.mark-sub, .nav, .side-label, .side-facts dt, .note-key, .gb-sign, .gb-foot, .find-note, .find-links, .gb-foot, .lede, figcaption, .card-change, .guest-note, .small { font-family: var(--sans); }
+
+.opening { padding: 54px 0 42px; }
+
+.opening-in {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.opening-side { border-right: 1px solid var(--rule); padding-right: 28px; }
+
+.side-label { margin: 0 0 4px; font-size: 12.5px; color: var(--soft); }
+
+.side-hours {
+  margin: 0 0 20px;
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.2;
+}
+.side-hours span { display: block; margin-top: 4px; font-family: var(--sans); font-size: 13px; color: var(--soft); }
+
+.side-facts { margin: 0 0 18px; padding: 0; border-top: 1px solid var(--rule-soft); }
+.side-facts > div { padding: 9px 0; border-bottom: 1px solid var(--rule-soft); }
+.side-facts dt { font-size: 12.5px; color: var(--soft); }
+.side-facts dd { margin: 2px 0 0; font-size: 14.5px; line-height: 1.45; }
+
+.side-phone { margin: 0; font-size: 15px; }
+
+.opening-main h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 4.9vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 22px;
+  max-width: 15em;
+}
+
+.opening-lede { font-size: 19.5px; line-height: 1.55; margin: 0 0 14px; max-width: 32em; }
+.opening-body { margin: 0; color: var(--soft); max-width: 36em; }
+
+/* the pour photo, slow parallax under a crop */
+.pour { margin: 0; overflow: hidden; }
+.pour img { width: 100%; height: clamp(280px, 44vw, 480px); object-fit: cover; will-change: transform; }
+.pour figcaption { margin: 10px 0 0; font-style: italic; }
+
+/* the card */
+.card { padding: 56px 0 50px; }
+
+.card-in { display: grid; grid-template-columns: 240px 1fr; gap: 50px; align-items: start; }
+
+.card-head h2 { margin-bottom: 10px; }
+.card-head p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--soft); font-family: var(--sans); }
+
+.card-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+
+.card-col h3 {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--rust);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 6px;
+  margin: 0 0 4px;
+}
+.card-col h3:not(:first-child) { margin-top: 26px; }
+
+.dish li { font-family: var(--serif); font-size: 16.5px; padding: 7px 0; }
+.dish b { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: -0.02em; }
+
+.plain { font-family: var(--sans); font-size: 14.4px; line-height: 1.55; margin-top: 8px; }
+
+.card-change {
+  grid-column: 2;
+  margin: 26px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13.6px;
+  line-height: 1.55;
+  color: var(--soft);
+  max-width: 44em;
+}
+
+/* beans, photo on the left this time */
+.beans { padding: 52px 0; background: var(--paper-2); border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); }
+.beans-in { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; }
+.beans-copy p { max-width: 36em; }
+.beans-photo img { aspect-ratio: 4 / 5; }
+
+/* house notes as a ruled list */
+.house { padding: 54px 0; }
+.house-in { display: grid; grid-template-columns: 240px 1fr; gap: 50px; align-items: start; }
+.house-head h2 { margin-bottom: 10px; }
+.house-head p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--soft); font-family: var(--sans); }
+
+.notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.notes li {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.note-key { color: var(--ink); font-weight: 600; font-size: 13.5px; padding-top: 1px; }
+
+/* guest book sits on cream now that the beans band is tinted */
+.guest { padding: 52px 0 58px; background: none; border: 0; }
+
+/* find us: text and hours side by side, photo below */
+.find { padding: 50px 0 60px; border-top: 1px solid var(--rule); }
+.find-row { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 50px; align-items: start; }
+.find-address p { max-width: 34em; }
+.find-address address { margin: 16px 0; border-left: 2px solid var(--olive); }
+.find-address a { font-family: var(--sans); font-size: 15px; }
+.find-links { margin: 0 0 20px; }
+.find-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; font-family: var(--sans); }
+.text-link { font-size: 14.5px; color: var(--soft); }
+.text-link:hover { color: var(--rust); }
+
+.find-hours { border-left: 1px solid var(--rule); padding-left: 26px; }
+.find-hours h3 { font-family: var(--serif); font-size: 1.1rem; margin-bottom: 8px; }
+.find-hours th, .find-hours td { font-family: var(--sans); font-size: 14.4px; }
+.find-note { margin: 10px 0 0; font-size: 13.4px; line-height: 1.5; color: var(--soft); }
+
+.counter-photo { margin: 36px 0 0; }
+.counter-photo img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border: 1px solid var(--rule); }
+.counter-photo figcaption { max-width: none; }
+
+/* writing-in reveal for the guest book */
+html.js .gb-entry {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .9s cubic-bezier(.3, .7, .3, 1);
+  transition-delay: calc(var(--rv-i, 0) * 140ms);
+}
+html.js .gb-entry.in { clip-path: inset(0 0 0 0); }
+
+@media (max-width: 900px) {
+  .opening-in { grid-template-columns: 1fr; gap: 26px; }
+  .opening-side { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
+  .card-in, .house-in { grid-template-columns: 1fr; gap: 26px; }
+  .beans-in { grid-template-columns: 1fr; gap: 26px; }
+  .beans-photo { max-width: 300px; }
+  .beans-photo img { aspect-ratio: 4 / 3; }
+  .find-row { grid-template-columns: 1fr; gap: 30px; }
+  .find-hours { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 20px; }
+  .counter-photo img { aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 700px) {
+  body { font-size: 16.5px; }
+  .opening { padding: 30px 0 28px; }
+  .opening-main h1 { font-size: clamp(1.9rem, 9vw, 2.35rem); }
+  .opening-lede { font-size: 17px; }
+  .side-hours { font-size: 21px; }
+  .pour img { height: 62vw; min-height: 220px; }
+  .card { padding: 40px 0 36px; }
+  .card-cols { grid-template-columns: 1fr; gap: 0; }
+  .card-change { grid-column: 1; }
+  .beans, .house, .guest { padding: 38px 0 40px; }
+  .notes li { grid-template-columns: 1fr; gap: 2px; padding: 11px 0; }
+  .find { padding: 36px 0 42px; }
+  .find-actions .btn { flex: 0 1 auto; }
+  .counter-photo img { aspect-ratio: 4 / 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .gb-entry { clip-path: none; transition: none; }
+  .pour img { transform: none !important; }
+}

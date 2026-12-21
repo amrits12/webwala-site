@@ -13,43 +13,56 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <div class="mark">
+    <a class="mark" href="#top">
       <span class="mark-name">Fern &amp; Foam</span>
-      <span class="mark-sub">Coffee house · 24 Rajpur Road, Dehradun</span>
-    </div>
+      <span class="mark-sub">Coffee house · 24 Rajpur Road, Dehradun · since 2019</span>
+    </a>
     <nav class="nav" aria-label="Page sections">
-      <a href="#menu">The card</a>
+      <a href="#card">The card</a>
       <a href="#beans">Beans</a>
-      <a href="#hours">Hours</a>
+      <a href="#house">House notes</a>
       <a href="#find">Find us</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="top">
 
-<section class="hero">
-  <figure class="band tilt" data-tilt="4">
-    <img src="img/cup.jpg" width="1400" height="935" alt="Milk being poured into a cup of espresso on the counter." fetchpriority="high" decoding="async">
-  </figure>
-  <div class="wrap">
-    <div class="hero-card">
-      <h1>A coffee house on Rajpur Road.</h1>
-      <p>We open at eight, grind for each cup, and keep four tables by the window for people who are not in a hurry. The kitchen is small: toast, eggs, cake, and whatever the baker brings on Saturday.</p>
-      <p class="hero-line">Open today until 9 pm · <a href="tel:+911352714488">+91 135 271 4488</a></p>
+<section class="opening">
+  <div class="wrap opening-in">
+    <div class="opening-side">
+      <p class="side-label">Open today</p>
+      <p class="side-hours">8 am – 9 pm<br><span>Kitchen closes 8.20 pm</span></p>
+      <dl class="side-facts">
+        <div><dt>Table count</dt><dd>7 inside, 3 on the verandah</dd></div>
+        <div><dt>Bookings</dt><dd>None, except six or more</dd></div>
+        <div><dt>Payment</dt><dd>UPI, cash; cards above ₹200</dd></div>
+      </dl>
+      <p class="side-phone"><a href="tel:+911352714488">+91 135 271 4488</a></p>
+    </div>
+
+    <div class="opening-main">
+      <h1>We grind four kilos a week and sell almost all of it in cups.</h1>
+      <p class="opening-lede">Fern &amp; Foam is a ten-table coffee house on Rajpur Road. The kitchen is two burners and a toaster, the espresso machine came from a hotel in Mussoorie, and the fern by the door is a real one.</p>
+      <p class="opening-body">We open at eight. The first pot is filter coffee, made the slow way, and it is usually finished by ten. If you want to know what we are pouring, ask whoever is at the counter — they will let you taste before you order, and they have opinions.</p>
     </div>
   </div>
 </section>
 
-<section class="sec" id="menu">
-  <div class="wrap">
-    <div class="sec-head">
+<figure class="pour" data-parallax="0.14">
+  <img src="img/cup.jpg" width="1400" height="935" alt="Milk being poured into a cup of espresso on the counter." fetchpriority="high" decoding="async">
+  <figcaption><span class="wrap">The morning pour. We steam to order, so a cappuccino takes about four minutes at the busy hour.</span></figcaption>
+</figure>
+
+<section class="card" id="card">
+  <div class="wrap card-in">
+    <div class="card-head">
       <h2>The card</h2>
-      <p>Short on purpose. If it is not on this list, we probably cannot make it well, so we do not sell it.</p>
+      <p>Short on purpose. If it is not here, we probably cannot make it well, so we do not sell it. Prices were last changed in October 2026.</p>
     </div>
 
-    <div class="menu-card tilt" data-tilt="3">
-      <div class="menu-col">
+    <div class="card-cols">
+      <div class="card-col">
         <h3>Coffee</h3>
         <ul class="dish">
           <li><span>Filter coffee, by the tumbler</span><i></i><b>₹90</b></li>
@@ -59,6 +72,7 @@
           <li><span>Cold brew, brewed 18 hours</span><i></i><b>₹190</b></li>
           <li><span>Masala chai</span><i></i><b>₹70</b></li>
         </ul>
+
         <h3>From the counter</h3>
         <ul class="dish">
           <li><span>Bun maska</span><i></i><b>₹80</b></li>
@@ -67,69 +81,63 @@
           <li><span>Egg bhurji roll</span><i></i><b>₹150</b></li>
         </ul>
       </div>
-      <div class="menu-col">
+
+      <div class="card-col">
         <h3>Beans to take home</h3>
         <ul class="dish">
           <li><span>House blend, 250 g</span><i></i><b>₹650</b></li>
           <li><span>Single origin, 250 g</span><i></i><b>₹780</b></li>
           <li><span>Ground for your machine, no charge</span><i></i><b>—</b></li>
         </ul>
+
         <h3>Small print</h3>
         <ul class="plain">
-          <li>Oat milk is ₹30 extra. We do not charge for a second shot.</li>
+          <li>Oat milk is ₹30 extra. A second shot costs nothing.</li>
           <li>Cash, UPI and cards. No service charge.</li>
           <li>The window bench has no plug points. That is deliberate.</li>
-          <li>Prices include GST. They were last changed in October 2026.</li>
+          <li>We do not serve alcohol, and there is no music after 7 pm.</li>
         </ul>
       </div>
     </div>
+
+    <p class="card-change">Two things went up in October: the flat white by ₹10 and the bhurji roll by ₹15, because eggs did. The old card is pinned by the till with the change written on it in pen.</p>
   </div>
 </section>
 
-<section class="sec sec-tint" id="beans">
+<section class="beans" id="beans">
   <div class="wrap beans-in">
-    <div class="beans-copy">
-      <h2>Where the beans come from</h2>
-      <p>Our green coffee comes from two estates in Chikmagalur, Karnataka, through a small importer in Bengaluru. We buy it in 30 kg bags, twice a year, and pay the estate price plus the importer's margin — we have the invoices at the counter if you like that sort of thing.</p>
-      <p>Roasting is done in Dehradun by Kafal Coffee Roasters in Clement Town, every Tuesday morning. Naveen roasts our house blend to a medium level, a little darker in winter. We use it between four and twelve days after roast, which is when it tastes best to us.</p>
-      <p class="note">The espresso machine is a second-hand two-group La Marzocco that came from a hotel in Mussoorie. It is older than most of the staff and is serviced every February.</p>
-    </div>
-    <figure class="beans-photo tilt" data-tilt="5">
+    <figure class="beans-photo tilt" data-tilt="4">
       <img src="img/beans.jpg" width="1000" height="667" alt="Freshly roasted coffee beans in the cooling tray of a roaster." loading="lazy" decoding="async">
       <figcaption>Beans resting after the Tuesday roast, before they go into the hopper.</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="sec" id="hours">
-  <div class="wrap hours-in">
-    <div>
-      <h2>Hours</h2>
-      <p class="lede">The kitchen closes forty minutes before we do. On Sundays we shut the espresso machine early and only pour filter coffee after six.</p>
-      <table class="hours">
-        <caption>Opening hours, December 2026</caption>
-        <tbody>
-          <tr><th scope="row">Monday to Friday</th><td>8.00 am – 9.00 pm</td></tr>
-          <tr><th scope="row">Saturday</th><td>8.00 am – 9.30 pm</td></tr>
-          <tr><th scope="row">Sunday</th><td>9.00 am – 6.00 pm</td></tr>
-          <tr class="shut"><th scope="row">Second Tuesday of the month</th><td>Closed till noon for servicing</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="knowledge">
-      <h3>Good to know</h3>
-      <ul>
-        <li>Four tables inside, three on the verandah. No bookings, except for groups of six or more.</li>
-        <li>Dogs are welcome on the verandah. There is a bowl of water near the step.</li>
-        <li>Parking is on the road, on the left as you come up from Dilaram Chowk.</li>
-        <li>We take cards above ₹200. Below that, UPI is easier for us.</li>
-        <li>No laptops on the two small tables, so that people can sit and eat.</li>
-      </ul>
+    <div class="beans-copy">
+      <h2>Where the beans come from</h2>
+      <p>Our green coffee comes from two estates in Chikmagalur, Karnataka, through a small importer in Bengaluru. We buy it in 30 kg bags, twice a year, and pay the estate price plus the importer's margin — the invoices are in a folder at the counter if you like that sort of thing.</p>
+      <p>Roasting is done in Dehradun by Kafal Coffee Roasters in Clement Town, every Tuesday morning. Naveen, who roasts it, also works the morning shift here on Wednesdays, so you can ask him directly why the winter blend is darker. The answer involves moisture and goes on for a while.</p>
+      <p class="note">The espresso machine is a second-hand two-group La Marzocco that came from a hotel in Mussoorie. It is older than most of the staff and is serviced every February.</p>
     </div>
   </div>
 </section>
 
-<section class="sec sec-tint" id="regulars">
+<section class="house" id="house">
+  <div class="wrap house-in">
+    <div class="house-head">
+      <h2>House notes</h2>
+      <p>Things that come up often enough to write down. If your question is not here, the number is at the bottom.</p>
+    </div>
+    <ul class="notes">
+      <li><span class="note-key">Parking</span><span>Rajpur Road parking is metered until 8 pm. The lane behind the shop is free after 7, and there is room for four cars.</span></li>
+      <li><span class="note-key">Waiting</span><span>Weekends between 10 and 12 are the slowest for us to serve: expect 15 to 20 minutes for food. Coffee comes sooner.</span></li>
+      <li><span class="note-key">Closed</span><span>Second Tuesday of the month, till noon, for servicing. That is tomorrow, if today is the first Monday.</span></li>
+      <li><span class="note-key">Cards</span><span>Cards are fine above ₹200. Below that we ask for UPI, because the machine charges us more than the coffee earns.</span></li>
+      <li><span class="note-key">Dogs</span><span>Welcome on the verandah. There is a bowl of water by the step, and a tin of biscuits behind the counter.</span></li>
+      <li><span class="note-key">Seating</span><span>Seven tables inside, three outside. We do not take bookings under six people, and we do not hold a table after 15 minutes.</span></li>
+      <li><span class="note-key">The stairs</span><span>Two steps up to the door and a narrow step to the verandah. No ramp. If that is a problem, call and we will bring your order out to the road.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="guest" id="regulars">
   <div class="wrap guest-in">
     <div class="guest-copy">
       <h2>From the guest book</h2>
@@ -155,27 +163,42 @@
   </div>
 </section>
 
-<section class="sec" id="find">
-  <div class="wrap find-in">
-    <div>
-      <h2>Finding the shop</h2>
-      <p>We are on Rajpur Road, on the ground floor of the old cream building with green shutters, about 300 metres up from Dilaram Chowk. The sign is small and the ferns on the step are the better landmark.</p>
-      <address>
-        Fern &amp; Foam<br>
-        24 Rajpur Road<br>
-        near Dilaram Chowk, Dehradun 248001<br>
-        Uttarakhand, India
-      </address>
-      <p class="links">
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rajpur+Road+near+Dilaram+Chowk+Dehradun+248001" target="_blank" rel="noopener">Open the location in Google Maps</a>
-      </p>
-      <div class="find-actions">
-        <a class="btn btn-solid" href="tel:+911352714488">Call the shop</a>
-        <a class="btn btn-line" href="https://wa.me/919411026084?text=Hello%20Fern%20and%20Foam%2C%20I%20would%20like%20to%20ask%20about%20" target="_blank" rel="noopener">Message on WhatsApp</a>
+<section class="find" id="find">
+  <div class="wrap">
+    <div class="find-row">
+      <div class="find-address">
+        <h2>Find us</h2>
+        <p>Ground floor of the old cream building with green shutters, about 300 metres up from Dilaram Chowk. The sign is small and the ferns on the step are the better landmark. If you reach the tailor with the blue board, you have gone too far.</p>
+        <address>
+          Fern &amp; Foam<br>
+          24 Rajpur Road<br>
+          near Dilaram Chowk, Dehradun 248001<br>
+          Uttarakhand, India
+        </address>
+        <p class="find-links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Rajpur+Road+near+Dilaram+Chowk+Dehradun+248001" target="_blank" rel="noopener">Open the location in Google Maps</a>
+        </p>
+        <p class="find-actions">
+          <a class="btn" href="tel:+911352714488">Call the shop</a>
+          <a class="text-link" href="https://wa.me/919411026084?text=Hello%20Fern%20and%20Foam%2C%20I%20would%20like%20to%20ask%20about%20" target="_blank" rel="noopener">or send a message</a>
+        </p>
       </div>
-      <p class="small">For a group of six or more, send a message the day before. We will put the two long tables together and keep the cake aside.</p>
+
+      <div class="find-hours">
+        <h3>Hours</h3>
+        <table>
+          <tbody>
+            <tr><th scope="row">Monday to Friday</th><td>8.00 am – 9.00 pm</td></tr>
+            <tr><th scope="row">Saturday</th><td>8.00 am – 9.30 pm</td></tr>
+            <tr><th scope="row">Sunday</th><td>9.00 am – 6.00 pm</td></tr>
+          </tbody>
+        </table>
+        <p class="find-note">The kitchen closes forty minutes before we do. On Sundays we shut the espresso machine at five and pour only filter coffee after that.</p>
+        <p class="find-note">For a group of six or more, message the day before. We will put the two long tables together and keep the cake aside.</p>
+      </div>
     </div>
-    <figure class="find-photo tilt" data-tilt="5">
+
+    <figure class="counter-photo tilt" data-tilt="4">
       <img src="img/counter.jpg" width="1000" height="1333" alt="The counter and window seats inside the coffee house." loading="lazy" decoding="async">
       <figcaption>The counter seats six. The window bench looks out at the road and the ferns.</figcaption>
     </figure>
