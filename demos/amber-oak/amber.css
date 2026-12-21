@@ -526,3 +526,157 @@ html.js .rv.in {
   .nav, .actions, .callbar, .intro-photo, .room { display: none; }
   body { background: #fff; }
 }
+
+/* ---------- craft pass: a noticeboard that is used, not styled ----------
+   Bold sans headings, italic serif only in the chits, slips stacked at
+   angles, a baker's timeline, and paper that drops onto the board. */
+
+.brand-name, h1, h2, h3 { font-family: var(--sans); }
+
+h1 {
+  font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
+  max-width: 14em;
+}
+
+h2 { font-size: clamp(1.55rem, 2.9vw, 2.1rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
+h3 { font-weight: 700; letter-spacing: -0.015em; }
+
+.brand-name { font-weight: 800; letter-spacing: -0.04em; font-size: 31px; }
+.brand-sub { font-family: var(--sans); }
+
+.top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 13.5px; }
+.top-hours { color: var(--walnut-soft); }
+.top-phone { color: var(--walnut); text-decoration: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.top-phone:hover { color: var(--terracotta); }
+
+.nav { display: block; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.nav-in { display: flex; flex-wrap: wrap; gap: 4px 22px; padding-top: 9px; padding-bottom: 9px; font-size: 14.5px; }
+.nav a { color: var(--walnut-soft); text-decoration: none; }
+.nav a:hover { color: var(--terracotta); text-decoration: underline; }
+
+/* opening: photo first, then the words */
+.intro { padding: 34px 0 30px; }
+.intro-in { grid-template-columns: 0.95fr 1.05fr; gap: 44px; align-items: start; }
+.intro-photo img { aspect-ratio: 3 / 2; }
+.intro h1 { margin-top: 4px; }
+.intro-lede { font-size: 18px; }
+.intro-line { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14.8px; }
+
+/* board: one long slip, two short ones stacked beside it */
+.board { padding: 10px 0 48px; }
+.board-in { grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: start; }
+.slip-stack { display: grid; gap: 20px; }
+.slip-time { margin-top: 12px !important; font-size: 12.5px !important; color: var(--terracotta) !important; }
+.slip-b, .slip-c { margin-top: 0; }
+
+/* menu */
+.menu-sec { padding: 50px 0 46px; }
+.menu-head { max-width: 44em; margin-bottom: 26px; }
+.menu-grid { gap: 0 50px; }
+.menu-block h3 { font-family: var(--sans); font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+.dish li { font-size: 15.6px; }
+.menu-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 40px;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 13.8px;
+  line-height: 1.55;
+  color: var(--walnut-soft);
+}
+.menu-foot p { margin: 0; }
+
+/* bakery: words left, two photos right, and a baker's timeline */
+.baker { padding: 52px 0; }
+.baker-in { grid-template-columns: 1.15fr 0.85fr; gap: 46px; }
+.baker-photos { display: grid; gap: 20px; }
+.baker-photo img { aspect-ratio: 5 / 4; }
+.hands { max-width: none; margin: 0; }
+
+.timeline { list-style: none; margin: 20px 0; padding: 0; border-top: 1px solid var(--rule); }
+.timeline li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 14.6px;
+  line-height: 1.5;
+}
+.timeline .t { color: var(--terracotta); font-weight: 700; font-variant-numeric: tabular-nums; }
+.timeline .what { color: var(--walnut-soft); }
+
+/* chits + week */
+.chits-sec { padding: 48px 0 54px; }
+.week-in { display: grid; grid-template-columns: 250px 1fr; gap: 44px; align-items: start; }
+.week-head p { margin: 0; color: var(--walnut-soft); font-size: 15px; }
+
+/* come in */
+.come { padding: 52px 0; }
+.come-main p { max-width: 35em; }
+.come-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin: 0 0 18px; }
+.text-link { font-size: 14.5px; color: var(--walnut-soft); }
+.text-link:hover { color: var(--terracotta); }
+.parking {
+  max-width: 35em;
+  font-size: 14px;
+  color: var(--walnut-soft);
+  border-left: 2px solid var(--rule);
+  padding-left: 12px;
+}
+.come-side h3 { font-family: var(--sans); font-weight: 700; }
+
+/* paper drops onto the board */
+@keyframes slip-drop {
+  0% { opacity: 0; translate: 0 -26px; }
+  55% { opacity: 1; }
+  100% { opacity: 1; translate: 0 0; }
+}
+
+html.js .slip, html.js .chit { opacity: 0; }
+html.js .slip.in, html.js .chit.in {
+  animation: slip-drop .75s cubic-bezier(.22, .9, .3, 1.05) both;
+  animation-delay: calc(var(--rv-i, 0) * 90ms);
+}
+
+@media (max-width: 900px) {
+  .intro-in { grid-template-columns: 1fr; gap: 24px; }
+  .intro-photo img { aspect-ratio: 16 / 10; }
+  .board-in { grid-template-columns: 1fr; }
+  .slip-stack { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .baker-in { grid-template-columns: 1fr; gap: 26px; }
+  .baker-photos { grid-template-columns: 1fr 1fr; align-items: start; }
+  .week-in { grid-template-columns: 1fr; gap: 20px; }
+  .menu-foot { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .brand-name { font-size: 26px; }
+  .top-right { align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+  .nav-in { gap: 4px 16px; font-size: 14px; }
+  .intro { padding: 24px 0 24px; }
+  .intro h1 { font-size: clamp(1.85rem, 9.4vw, 2.4rem); }
+  .slip-stack { grid-template-columns: 1fr; }
+  .menu-foot { gap: 8px; }
+  .timeline li { grid-template-columns: 74px 1fr; gap: 12px; }
+  .baker-photos { grid-template-columns: 1fr; }
+  .come-actions .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .slip, html.js .chit { opacity: 1; }
+  html.js .slip.in, html.js .chit.in { animation: none; }
+}
+
+/* the older rules were more specific; these win quietly */
+.intro h1 { font-family: var(--sans); font-weight: 800; letter-spacing: -0.035em; }
+.slip h2, .slip h3, .slip-big { font-family: var(--sans); font-weight: 700; letter-spacing: -0.015em; }
+.week-row h3 { font-family: var(--sans); }
+.come-side h3 { font-family: var(--sans); }
+.menu-block h3 { font-family: var(--sans); }

@@ -1,7 +1,8 @@
-/* Amber & Oak — small page script. No libraries.
-   A thin reading line, sections that settle in as you scroll, rows that
-   arrive one after another, a small pointer tilt, and a call bar on phones.
-   All of it stops when the reader asks for reduced motion. */
+/* Amber & Oak — page script. No libraries.
+   Paper drops onto the board: the slips at the top and the chits by the
+   till swing down from above with a small settle. The baker's timeline
+   runs in order. Everything else stays still except the reading line and
+   the phone call bar. */
 
 (function () {
   "use strict";
@@ -10,7 +11,6 @@
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var canObserve = "IntersectionObserver" in window;
   var raf = window.requestAnimationFrame.bind(window);
-  var tiltItems = document.querySelectorAll(".tilt");
 
   /* ---------- 1. reading line ---------- */
   var progress = document.createElement("div");
@@ -18,29 +18,29 @@
   progress.setAttribute("aria-hidden", "true");
   document.body.appendChild(progress);
 
-  /* ---------- 2. what settles in, and in what order ---------- */
-  function mark(el, index) {
-    if (!el || el.classList.contains("tilt") || el.classList.contains("rv")) return;
+  /* ---------- 2. what settles in ---------- */
+  var settle = document.querySelectorAll(
+    ".intro-copy h1, .intro-lede, .intro-body, .intro-line, " +
+    ".menu-head h2, .menu-head p, .menu-block, .menu-foot p, " +
+    ".baker-copy h2, .baker-copy p, .timeline li, .note, " +
+    ".chits-head h2, .chits-head p, .week-head h2, .week-head p, .week-row, " +
+    ".come-main h2, .come-main p, .come-main address, .come-side h3, .come-side table, .side-list li"
+  );
+
+  Array.prototype.forEach.call(settle, function (el, index) {
+    if (el.classList.contains("tilt")) return;
     el.classList.add("rv");
-    if (typeof index === "number") el.style.setProperty("--rv-i", Math.min(index, 6));
-  }
-
-  // direct children of each section's inner wrap
-  Array.prototype.forEach.call(document.querySelectorAll("main section .wrap > *"), function (el) {
-    mark(el);
+    if (el.tagName === "LI" && el.parentNode.classList.contains("timeline")) {
+      el.style.setProperty("--rv-i", Math.min(index % 8, 6));
+    }
   });
 
-  // rows and list items arrive one after another
-  Array.prototype.forEach.call(document.querySelectorAll("main section ul, main section tbody"), function (group) {
-    Array.prototype.forEach.call(group.children, function (child, index) {
-      mark(child, index);
-    });
-  });
-
-  // groups marked data-stagger arrive one after another
-  Array.prototype.forEach.call(document.querySelectorAll("[data-stagger]"), function (group) {
-    Array.prototype.forEach.call(group.children, function (child, index) {
-      mark(child, index);
+  // the slips and chits do not fade; they drop, so they get the "in" class only
+  var paper = document.querySelectorAll(".slip, .chit");
+  Array.prototype.forEach.call(document.querySelectorAll(".board-in, .chits"), function (group) {
+    var items = group.querySelectorAll(".slip, .chit");
+    Array.prototype.forEach.call(items, function (item, index) {
+      item.style.setProperty("--rv-i", index);
     });
   });
 
@@ -48,26 +48,30 @@
 
   if (reduceMotion || !canObserve) {
     Array.prototype.forEach.call(revealItems, function (el) { el.classList.add("in"); });
+    Array.prototype.forEach.call(paper, function (el) { el.classList.add("in"); });
   } else {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
-        revealObserver.unobserve(entry.target);
+    var observer = new IntersectionObserver(function (records) {
+      records.forEach(function (record) {
+        if (!record.isIntersecting) return;
+        record.target.classList.add("in");
+        observer.unobserve(record.target);
       });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
-    Array.prototype.forEach.call(revealItems, function (el) { revealObserver.observe(el); });
+    }, { rootMargin: "0px 0px -5% 0px", threshold: 0.06 });
+
+    Array.prototype.forEach.call(revealItems, function (el) { observer.observe(el); });
+    Array.prototype.forEach.call(paper, function (el) { observer.observe(el); });
   }
 
   /* ---------- 3. pointer tilt ---------- */
   var pointerX = 0;
   var pointerY = 0;
   var moved = false;
-  var queued = false;
+  var tiltQueued = false;
   var live = null;
+  var tiltItems = document.querySelectorAll(".tilt");
 
   function paintTilt() {
-    queued = false;
+    tiltQueued = false;
     if (!moved || !live) return;
     moved = false;
     var box = live.box;
@@ -83,7 +87,6 @@
         live = { el: el, max: parseFloat(el.dataset.tilt) || 4, box: el.getBoundingClientRect() };
         el.classList.add("is-live");
       });
-
       el.addEventListener("pointerleave", function () {
         el.style.setProperty("--tx", "0deg");
         el.style.setProperty("--ty", "0deg");
@@ -91,16 +94,15 @@
         if (live && live.el === el) live = null;
       });
     });
-
     document.addEventListener("pointermove", function (event) {
       pointerX = event.clientX;
       pointerY = event.clientY;
       moved = true;
-      if (!queued) { queued = true; raf(paintTilt); }
+      if (!tiltQueued) { tiltQueued = true; raf(paintTilt); }
     }, { passive: true });
   }
 
-  /* ---------- 4. reading line and call bar on one scroll pass ---------- */
+  /* ---------- 4. one scroll pass ---------- */
   var callbar = document.querySelector(".callbar");
   var scrollQueued = false;
 
