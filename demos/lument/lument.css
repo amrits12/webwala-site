@@ -805,3 +805,156 @@ html.js .rv.in {
   .service-item, .fact, .pn-row { transform: none !important; transition: none; }
   .callbar { transition: none; }
 }
+
+/* ---------- craft pass: opened up, fewer boxes ----------
+   The page now reads as a clinic notice sheet: address and phone strip,
+   an opening statement, a fee list, a week strip, then the register. */
+
+.topbar { font-size: 13.5px; }
+.topbar-in { gap: 8px 22px; min-height: 42px; }
+.tb-place { color: #d9d0bb; }
+.tb-state { color: #f3ecdc; }
+.tb-state.is-open { color: #ffd9a8; }
+.tb-phone { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-variant-numeric: tabular-nums; }
+
+.hero { padding: 52px 0 40px; }
+.hero h1 {
+  font-size: clamp(2.15rem, 5.4vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  max-width: 12em;
+  margin-bottom: 20px;
+}
+.hero-lede { font-size: 19.5px; max-width: 32em; }
+.hero-body { max-width: 35em; }
+.hero-actions { gap: 8px 20px; align-items: baseline; }
+.text-link { font-size: 15px; color: var(--ink-soft); }
+.text-link:hover { color: var(--saffron); }
+
+/* open now strip */
+.status { background: var(--paper-deep); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.status-in {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0 38px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  align-items: baseline;
+}
+.status-line { margin: 0; font-size: 14.5px; color: var(--forest); font-weight: 600; }
+.status-note { margin: 0; font-size: 13.8px; color: var(--ink-soft); border-left: 1px solid var(--rule); padding-left: 26px; }
+
+/* fee list */
+.fee-list { border-top: 1.5px solid var(--forest); }
+.fee-row {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.95fr) 1.55fr auto;
+  gap: 0 26px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  transition: background-color .2s ease;
+}
+.fee-row:hover { background: rgba(168, 83, 26, .045); }
+.fee-name { font-weight: 600; color: var(--forest); font-size: 16px; }
+.fee-note { color: var(--ink-soft); font-size: 15px; }
+.fee-price {
+  text-align: right;
+  font-weight: 600;
+  color: var(--saffron);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 16px;
+}
+
+.fee-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 44px;
+  margin-top: 22px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.fee-foot p { margin: 0; }
+.fee-change { border-left: 2px solid var(--rule); padding-left: 12px; }
+
+/* week strip */
+.timings-head { max-width: 44em; }
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  border-top: 1.5px solid var(--forest);
+  border-bottom: 1px solid var(--rule);
+}
+.day {
+  padding: 14px 10px 12px;
+  border-left: 1px solid var(--rule-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 96px;
+}
+.day:first-child { border-left: 0; }
+.day-name { font-size: 13px; color: var(--ink-soft); }
+.day-hours { font-size: 14.2px; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; }
+.day-shut .day-name, .day-shut .day-hours { color: var(--saffron); }
+.day.is-today { background: var(--forest); }
+.day.is-today .day-name { color: #e5dcc8; }
+.day.is-today .day-hours { color: #fff; }
+
+.timings-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 44px;
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.timings-notes p { margin: 0; }
+
+.timings-photo { margin: 28px 0 0; }
+.timings-photo img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border: 1px solid var(--rule); }
+.timings-photo figcaption { max-width: none; }
+
+/* coming in */
+.coming-in { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 48px; align-items: start; }
+.coming-main p { max-width: 36em; }
+.coming-notes { border-left: 1px solid var(--rule); padding-left: 26px; }
+.coming-notes h3 { font-family: var(--serif); font-size: 1.15rem; color: var(--forest); margin: 0 0 10px; }
+.coming-notes ul { margin: 0; padding-left: 17px; }
+.coming-notes li { font-size: 14.6px; color: var(--ink-soft); margin-bottom: 9px; }
+
+@media (max-width: 900px) {
+  .status-in { grid-template-columns: 1fr; gap: 8px; }
+  .status-note { border-left: 0; padding-left: 0; }
+  .week-strip { grid-template-columns: 1fr 1fr; }
+  .day { border-top: 1px solid var(--rule-soft); min-height: 0; }
+  .day:nth-child(odd) { border-left: 0; }
+  .day:first-child, .day:nth-child(2) { border-top: 0; }
+  .timings-notes, .fee-foot { grid-template-columns: 1fr; }
+  .coming-in { grid-template-columns: 1fr; gap: 28px; }
+  .coming-notes { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 18px; }
+}
+
+@media (max-width: 700px) {
+  .tb-place { display: none; }
+  .tb-state { max-width: 60%; }
+  .hero { padding: 30px 0 34px; }
+  .hero h1 { font-size: clamp(2rem, 10vw, 2.55rem); }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; }
+  .text-link { text-align: center; }
+  .fee-row { grid-template-columns: 1fr auto; gap: 2px 14px; padding: 12px 0; }
+  .fee-note { grid-column: 1 / -1; }
+  .fee-price { grid-row: 1; grid-column: 2; }
+  .week-strip { grid-template-columns: 1fr; }
+  .day { flex-direction: row; justify-content: space-between; align-items: baseline; border-left: 0; padding: 10px 2px; gap: 16px; }
+  .day-hours { text-align: right; }
+  .timings-photo img { aspect-ratio: 4 / 3; }
+}
+
+/* fee rows come in from the left, like a list being read down */
+html.js .rv-row { transform: translate3d(-10px, 0, 0); }
+html.js .rv-row.in { transform: none; }
