@@ -455,6 +455,42 @@ s{text-decoration-thickness:2px}
 .shot figcaption b{font-family:'Anton',Impact,sans-serif;font-size:18px;text-transform:uppercase;letter-spacing:.5px;line-height:1}
 .shot figcaption span{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;text-align:right}
 
+/* ================================================================
+   v4 — automation for small businesses
+   ================================================================ */
+.automation{border-top:2.5px solid var(--ink)}
+.auto-grid{display:grid;grid-template-columns:1.4fr .85fr;gap:48px;align-items:start}
+@media(max-width:920px){.auto-grid{grid-template-columns:1fr;gap:34px}}
+.auto-list{list-style:none;border-top:var(--border)}
+.auto-list li{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:20px 0;border-bottom:var(--border)}
+.auto-num{font-family:'Anton',Impact,sans-serif;font-size:22px;line-height:1;color:var(--orange);padding-top:2px}
+.auto-list h3{font-family:'Anton',Impact,sans-serif;font-size:24px;line-height:1;letter-spacing:.5px;text-transform:uppercase;margin-bottom:7px}
+.auto-list p{font-size:14.5px;font-weight:500;line-height:1.55;max-width:560px}
+.auto-side{display:flex;flex-direction:column;gap:22px}
+.rate-card{background:var(--white);border:var(--border);box-shadow:var(--shadow);padding:24px 22px}
+.rate-label{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;border-bottom:var(--border);padding-bottom:9px;margin-bottom:2px}
+.rate-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:2px solid var(--ink);font-size:14px;font-weight:700;line-height:1.3}
+.rate-row b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:26px;line-height:1;white-space:nowrap}
+.rate-sub{font-size:12px;font-weight:600;color:#444;line-height:1.45;margin-top:10px}
+.rate-split{margin-top:16px;background:var(--yellow);border:2.5px solid var(--ink);padding:13px 14px 15px}
+.rate-split h4{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.rate-split p{font-size:12.5px;font-weight:600;line-height:1.5}
+.rate-card .btn{margin-top:18px}
+.auto-start{background:var(--ink);color:var(--white);border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--orange);padding:22px 20px}
+.auto-start h4{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.5px;text-transform:uppercase;color:var(--yellow);margin-bottom:10px}
+.auto-start p{font-size:13.5px;font-weight:500;line-height:1.55;color:#e4e4e4}
+.auto-start p+p{margin-top:10px}
+.auto-honest{font-size:12.5px;font-weight:600;line-height:1.5;color:#333;border-left:4px solid var(--orange);padding-left:12px}
+@media(max-width:520px){
+  .auto-list li{grid-template-columns:1fr;gap:6px}
+  .auto-num{font-size:18px}
+  .auto-list h3{font-size:21px}
+  .rate-row b{font-size:23px}
+  .rate-card{padding:20px 17px}
+}
+/* four nav links need a little less air on small laptops */
+@media(max-width:1040px){.nav{gap:20px}.nav a{font-size:12px;letter-spacing:1.2px}}
+
 /* links from the clips to the live demo pages */
 .shot-open{display:block;padding:11px 16px 13px;border-top:2px solid var(--ink);font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:background-color .18s ease,color .18s ease}
 .shot-open::after{content:" →";font-weight:800}
