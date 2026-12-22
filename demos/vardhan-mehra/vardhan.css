@@ -718,3 +718,72 @@ html.js .notes .note-row.in {
   html.js .mast-rule { animation: none; transform: none; }
   html.js .notes .note-row { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- opening picture ----------
+   The letter keeps the left column; a framed photograph sits beside it,
+   small enough not to crowd the text. On phones the firm name and the
+   first sentence come first, then the picture, then the rest. */
+
+.opening-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 296px;
+  column-gap: 46px;
+  max-width: 1060px;
+  align-items: start;
+}
+
+.opening-text { min-width: 0; }
+
+.opening-line { max-width: 18em; }
+.opening-body { grid-template-columns: 1fr; max-width: 34em; }
+.opening-note { max-width: 40em; }
+
+.opening-photo {
+  margin: 8px 0 0;
+  align-self: start;
+  max-width: none;
+}
+
+.opening-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  outline: 1px solid var(--brass-light);
+  outline-offset: -6px;
+  filter: saturate(.9) contrast(1.02);
+}
+
+.opening-photo figcaption {
+  margin-top: 10px;
+  font-size: 12.6px;
+  line-height: 1.5;
+  color: var(--navy-soft);
+  border-left: 1px solid var(--rule);
+  padding-left: 10px;
+}
+
+@media (max-width: 980px) {
+  .opening-in {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-width: 40em;
+  }
+  .opening-text { display: contents; }
+  .opening-line { grid-row: 1; max-width: 20em; }
+  .opening-photo { grid-row: 2; margin: 22px 0 26px; }
+  .opening-body { grid-row: 3; max-width: none; }
+  .opening-actions { grid-row: 4; }
+  .opening-note { grid-row: 5; }
+  .opening-photo img { aspect-ratio: 3 / 2; }
+}
+
+@media (max-width: 700px) {
+  .opening-photo { margin: 18px 0 22px; }
+  .opening-photo figcaption { font-size: 12.2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-photo { transform: none !important; }
+}
