@@ -1,5 +1,5 @@
-/* Kesar IELTS & Study Abroad demo: reveals, counters, tilt, parallax and the
-   free demo form. Plain JavaScript, no libraries. */
+/* Kesar IELTS & Study Abroad demo: reveals, counters, progress, active nav,
+   tilt, parallax and the free demo form. Plain JavaScript, no libraries. */
 (function () {
   'use strict';
 
@@ -24,7 +24,6 @@
   }
 
   /* ---------- count up numbers ---------- */
-  var counters = Array.prototype.slice.call(document.querySelectorAll('.count'));
   var runCount = function (el) {
     var target = parseFloat(el.getAttribute('data-count')) || 0;
     var decimals = parseInt(el.getAttribute('data-decimals'), 10) || 0;
@@ -46,10 +45,9 @@
       else el.textContent = format(target);
     };
     window.requestAnimationFrame(tick);
-    /* the final value must land even if frames are paused offscreen */
     window.setTimeout(function () { el.textContent = format(target); }, duration + 250);
   };
-
+  var counters = Array.prototype.slice.call(document.querySelectorAll('.count'));
   if (!hasIO) {
     counters.forEach(runCount);
   } else {
@@ -60,54 +58,86 @@
           countIO.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.6 });
+    }, { threshold: 0.5 });
     counters.forEach(function (el) { countIO.observe(el); });
   }
 
-  /* ---------- header shadow ---------- */
+  /* ---------- header, progress and active link ---------- */
   var head = document.querySelector('.head');
-  var onScrollHead = function () {
-    if (!head) return;
-    head.classList.toggle('is-stuck', window.scrollY > 8);
-  };
-  window.addEventListener('scroll', onScrollHead, { passive: true });
-  onScrollHead();
+  var progressBar = document.getElementById('progress-bar');
 
-  /* ---------- parallax on the hero photo ---------- */
-  var heroBg = document.querySelector('.hero__bg');
-  var hero = document.querySelector('.hero');
+  var onScroll = function () {
+    var y = window.scrollY;
+    if (head) head.classList.toggle('is-stuck', y > 8);
+    if (progressBar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(y / max, 1) : 0;
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var clearActive = function () {
+    navLinks.forEach(function (item) { item.classList.remove('is-active'); });
+  };
+  window.addEventListener('scroll', function () {
+    if (window.scrollY < 220) clearActive();
+  }, { passive: true });
+
+  var linkFor = function (id) {
+    for (var i = 0; i < navLinks.length; i++) {
+      if (navLinks[i].getAttribute('href') === '#' + id) return navLinks[i];
+    }
+    return null;
+  };
+  var watched = [];
+  navLinks.forEach(function (link) {
+    var id = (link.getAttribute('href') || '').replace('#', '');
+    var section = id ? document.getElementById(id) : null;
+    if (section) watched.push(section);
+  });
+  if (hasIO && watched.length) {
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var link = linkFor(entry.target.id);
+        if (!link) return;
+        clearActive();
+        link.classList.add('is-active');
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    watched.forEach(function (section) { navIO.observe(section); });
+  }
+
+  /* ---------- parallax (keeps reveal transform intact) ---------- */
   var parallaxItems = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
   var ticking = false;
-
   var paintParallax = function () {
     ticking = false;
     if (reduce) return;
-    var y = window.scrollY;
-    if (heroBg && hero && y < hero.offsetHeight + 200) {
-      heroBg.style.transform = 'translate3d(0,' + (y * 0.14).toFixed(2) + 'px,0)';
-    }
     parallaxItems.forEach(function (el) {
       var rect = el.getBoundingClientRect();
       if (rect.top > window.innerHeight || rect.bottom < 0) return;
       var mid = rect.top + rect.height / 2 - window.innerHeight / 2;
       var amount = parseFloat(el.getAttribute('data-parallax')) || 0;
-      el.style.transform = 'translate3d(0,' + (mid * -amount).toFixed(2) + 'px,0)';
+      el.style.setProperty('--parallax-y', (mid * -amount).toFixed(2) + 'px');
     });
   };
-
   var requestParallax = function () {
     if (ticking) return;
     ticking = true;
     window.requestAnimationFrame(paintParallax);
   };
-
   if (!reduce) {
     window.addEventListener('scroll', requestParallax, { passive: true });
     window.addEventListener('resize', requestParallax);
     requestParallax();
   }
 
-  /* ---------- pointer tilt on cards ---------- */
+  /* ---------- pointer tilt ---------- */
   if (finePointer && !reduce) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-tilt]'), function (card) {
       var frame = null;
@@ -150,7 +180,7 @@
 
   var markBad = function (field) {
     field.setAttribute('aria-invalid', 'true');
-    field.style.borderColor = '#bf4f2e';
+    field.style.borderColor = '#b94c2c';
     field.addEventListener('input', function clear() {
       field.removeAttribute('aria-invalid');
       field.style.borderColor = '';
