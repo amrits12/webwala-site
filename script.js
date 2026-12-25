@@ -54,6 +54,22 @@
     revealItems.forEach(function (el) { revealObserver.observe(el); });
   }
 
+  /* ---------- 2b. accurate in-page anchors (sections are skipped off-screen) ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      var id = link.getAttribute('href');
+      if (id.length < 2) return;
+      var target = document.getElementById(id.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      document.body.classList.add('measure-all');
+      if (window.history && history.pushState) history.pushState(null, '', id);
+      else location.hash = id;
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      window.setTimeout(function () { document.body.classList.remove('measure-all'); }, 1500);
+    });
+  });
+
   /* ---------- 3. pause never-ending animations when off-screen ---------- */
   if (canObserve) {
     var animated = [].slice.call(document.querySelectorAll('.scene, .marquee'));
